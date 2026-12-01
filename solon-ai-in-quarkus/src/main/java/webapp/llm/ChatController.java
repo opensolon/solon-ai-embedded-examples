@@ -6,6 +6,7 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import org.noear.solon.ai.chat.ChatModel;
+import org.noear.solon.ai.chat.event.ChatEventType;
 import reactor.core.publisher.Flux;
 import reactor.core.scheduler.Schedulers;
 

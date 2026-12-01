@@ -30,8 +30,13 @@ public class AgentConfig {
     public static AgentSessionProvider getSessionProvider() {
         if (sessionProvider == null) {
             Map<String, AgentSession> map = new LinkedHashMap<>();
-            sessionProvider = (sessionId) -> map.computeIfAbsent(sessionId,
-                    k -> InMemoryAgentSession.of(k));
+            sessionProvider = (sessionId, parentSessionId, createIfAbsent) -> {
+                if (createIfAbsent) {
+                    return map.computeIfAbsent(sessionId, k -> InMemoryAgentSession.of(k));
+                } else {
+                    return map.get(sessionId);
+                }
+            };
         }
 
         return sessionProvider;

@@ -12,8 +12,20 @@
 
     <properties>
         <spring.version>5.3.29</spring.version>
-        <solon.version>4.1.1</solon.version>
+        <solon.version>4.2.0</solon.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.noear</groupId>
+                <artifactId>solon-parent</artifactId>
+                <version>${solon.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <!-- Spring MVC -->
@@ -85,18 +97,6 @@
             <version>1.7.36</version>
         </dependency>
     </dependencies>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.noear</groupId>
-                <artifactId>solon-parent</artifactId>
-                <version>${solon.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <build>
         <finalName>spring-mvc-mcp-demo</finalName>

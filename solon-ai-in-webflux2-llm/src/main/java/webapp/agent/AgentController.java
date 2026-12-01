@@ -18,7 +18,7 @@ public class AgentController {
     @RequestMapping("call")
     public String call(String sessionId, String prompt) throws Throwable {
         return agent.prompt(prompt)
-                .session(sessionProvider.getSession(sessionId))
+                .session(sessionProvider.getSession(sessionId, null, true))
                 .call()
                 .getContent();
     }

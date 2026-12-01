@@ -23,7 +23,12 @@ public class AgentConfig {
     @Bean
     public AgentSessionProvider getSessionProvider() {
         Map<String, AgentSession> map = new LinkedHashMap<>();
-        return (sessionId) -> map.computeIfAbsent(sessionId,
-                k -> InMemoryAgentSession.of(k));
+        return (sessionId, parentSessionId, createIfAbsent) -> {
+            if (createIfAbsent) {
+                return map.computeIfAbsent(sessionId, k -> InMemoryAgentSession.of(k));
+            } else {
+                return map.get(sessionId);
+            }
+        };
     }
 }
