@@ -4,6 +4,7 @@ import com.jfinal.config.*;
 import com.jfinal.server.undertow.UndertowServer;
 import com.jfinal.template.Engine;
 import org.noear.solon.Solon;
+import webapp.harness.HarnessController;
 import webapp.llm.ChatController;
 import webapp.llm.RagController;
 import webapp.mcpserver.McpServerConfig;
@@ -37,6 +38,7 @@ public class HelloApp extends JFinalConfig {
     public void configRoute(Routes me) {
         me.add("/chat", ChatController.class);
         me.add("/rag", RagController.class);
+        me.add("/harness", HarnessController.class);
     }
 
     public void configEngine(Engine me) {

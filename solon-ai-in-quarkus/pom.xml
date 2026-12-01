@@ -82,6 +82,11 @@
 
         <dependency>
             <groupId>org.noear</groupId>
+            <artifactId>solon-ai-harness-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.noear</groupId>
             <artifactId>solon-web-vertx</artifactId>
             <exclusions>
                 <exclusion>
